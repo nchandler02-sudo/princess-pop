@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Princess Pop Academy ✨</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, #root { height: 100%; }
+    body {
+      font-family: 'Fredoka', 'Comic Sans MS', 'Nunito', sans-serif;
+      background: linear-gradient(170deg, #1a0a2e, #2d1b69, #1a0a2e);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    @keyframes sparkle {
+      0% { transform: scale(0); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 10px rgba(255,105,180,0.3); }
+      50% { box-shadow: 0 0 25px rgba(255,105,180,0.7); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.15); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.1); }
+    }
+    button { font-family: 'Fredoka', sans-serif; cursor: pointer; border: none; outline: none; transition: all 0.2s; }
+    button:hover { transform: scale(1.05); }
+    button:active { transform: scale(0.97); }
+    input { font-family: 'Fredoka', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,105,180,0.3); border-radius: 3px; }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body>
+  <!-- Sparkly stars background -->
+  <div style="position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;">
+    <div style="position:absolute;top:8%;left:12%;font-size:10px;animation:twinkle 2s ease-in-out infinite;">✦</div>
+    <div style="position:absolute;top:15%;left:85%;font-size:8px;animation:twinkle 3s ease-in-out infinite 0.5s;color:#ff69b4;">✦</div>
+    <div style="position:absolute;top:35%;left:5%;font-size:12px;animation:twinkle 2.5s ease-in-out infinite 1s;color:#dda0dd;">✦</div>
+    <div style="position:absolute;top:55%;left:90%;font-size:9px;animation:twinkle 2s ease-in-out infinite 1.5s;color:#ffb6c1;">✦</div>
+    <div style="position:absolute;top:75%;left:20%;font-size:11px;animation:twinkle 3s ease-in-out infinite 0.8s;">✦</div>
+    <div style="position:absolute;top:90%;left:70%;font-size:8px;animation:twinkle 2.5s ease-in-out infinite 1.2s;color:#ff69b4;">✦</div>
+    <div style="position:absolute;top:45%;left:50%;font-size:10px;animation:twinkle 2s ease-in-out infinite 2s;color:#dda0dd;">✦</div>
+    <div style="position:absolute;top:25%;left:40%;font-size:7px;animation:twinkle 3s ease-in-out infinite 0.3s;">✧</div>
+    <div style="position:absolute;top:65%;left:65%;font-size:9px;animation:twinkle 2.5s ease-in-out infinite 1.8s;color:#ffb6c1;">✧</div>
+    <div style="position:absolute;top:5%;left:55%;font-size:11px;animation:twinkle 2s ease-in-out infinite 0.7s;">✧</div>
+  </div>
+  <div style="position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;
+    background-image:radial-gradient(1px 1px at 10% 20%,rgba(255,182,193,0.4) 50%,transparent 50%),radial-gradient(1px 1px at 80% 10%,rgba(221,160,221,0.3) 50%,transparent 50%),radial-gradient(1.5px 1.5px at 40% 60%,rgba(255,105,180,0.2) 50%,transparent 50%),radial-gradient(1px 1px at 70% 80%,rgba(255,182,193,0.35) 50%,transparent 50%),radial-gradient(1px 1px at 20% 90%,rgba(186,85,211,0.2) 50%,transparent 50%),radial-gradient(1.5px 1.5px at 90% 40%,rgba(255,105,180,0.3) 50%,transparent 50%);z-index:0;"></div>
+
+  <div id="root"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useCallback, useRef } = React;
+
+    // ============================================================
+    // CARD CATEGORIES & DATA
+    // ============================================================
+
+    const CARD_CATEGORIES = [
+      { id: "princess", name: "Princesses", color: "#FF69B4", bgGrad: "linear-gradient(135deg, #FFB6C1, #FF69B4)" },
+      { id: "rising_star", name: "Rising Stars", color: "#DDA0DD", bgGrad: "linear-gradient(135deg, #E6B0FA, #9B59B6)" },
+      { id: "pop_icon", name: "Pop Icons", color: "#FF6FB7", bgGrad: "linear-gradient(135deg, #FF85C8, #C2185B)" },
+      { id: "superstar", name: "Superstars", color: "#FFD700", bgGrad: "linear-gradient(135deg, #FFE082, #FF8F00)" },
+      { id: "legend", name: "Legends", color: "#E040FB", bgGrad: "linear-gradient(135deg, #EA80FC, #7B1FA2)" },
+      { id: "icon", name: "Ultimate Icons", color: "#FF4081", bgGrad: "linear-gradient(135deg, #FF80AB, #880E4F, #FFD700)" },
+    ];
+
+    const CARDS = [
+      // Princesses (cost 20-30) - Fairy Tale Royalty
+      { id:"p1",name:"Princess Rosalina",category:"princess",cost:20,emoji:"👸",charm:12,voice:15,style:8,sparkle:10,power:"hint",powerDesc:"Reveals one digit of the answer" },
+      { id:"p2",name:"Princess Melody",category:"princess",cost:22,emoji:"👸",charm:8,voice:18,style:14,sparkle:9,power:"time",powerDesc:"+5 seconds on timed rounds" },
+      { id:"p3",name:"Princess Ivy",category:"princess",cost:24,emoji:"👸",charm:6,voice:10,style:12,sparkle:20,power:"shield",powerDesc:"Protects one wrong answer" },
+      { id:"p4",name:"Princess Aurora Belle",category:"princess",cost:25,emoji:"👸",charm:10,voice:22,style:10,sparkle:7,power:"speed",powerDesc:"1.2× gem bonus" },
+      { id:"p5",name:"Princess Starlight",category:"princess",cost:28,emoji:"👸",charm:18,voice:12,style:6,sparkle:12,power:"hint",powerDesc:"Reveals one digit of the answer" },
+
+      // Rising Stars (cost 50-70) - Inspired by pop culture archetypes
+      { id:"rs1",name:"Sparkle Brit",category:"rising_star",cost:50,emoji:"🎤",charm:22,voice:28,style:18,sparkle:20,power:"multi",powerDesc:"1.3× XP multiplier" },
+      { id:"rs2",name:"Island Queen Ri",category:"rising_star",cost:55,emoji:"💎",charm:16,voice:20,style:30,sparkle:24,power:"shield",powerDesc:"Protects one wrong answer" },
+      { id:"rs3",name:"Soulful Addy",category:"rising_star",cost:58,emoji:"🎵",charm:25,voice:24,style:15,sparkle:28,power:"time",powerDesc:"+5 seconds on timed rounds" },
+      { id:"rs4",name:"Fierce Bey",category:"rising_star",cost:62,emoji:"👑",charm:10,voice:18,style:35,sparkle:26,power:"hint",powerDesc:"Reveals one digit of the answer" },
+      { id:"rs5",name:"Dreamy Tay",category:"rising_star",cost:68,emoji:"🦋",charm:20,voice:15,style:22,sparkle:35,power:"speed",powerDesc:"1.2× gem bonus" },
+
+      // Pop Icons (cost 100-140)
+      { id:"pi1",name:"Glitter Goddess",category:"pop_icon",cost:100,emoji:"✨",charm:42,voice:35,style:28,sparkle:30,power:"multi",powerDesc:"1.5× XP multiplier" },
+      { id:"pi2",name:"Neon Diva",category:"pop_icon",cost:110,emoji:"💜",charm:20,voice:30,style:45,sparkle:38,power:"shield",powerDesc:"Protects two wrong answers" },
+      { id:"pi3",name:"Velvet Vixen",category:"pop_icon",cost:120,emoji:"🌹",charm:38,voice:44,style:30,sparkle:25,power:"speed",powerDesc:"1.4× gem bonus" },
+      { id:"pi4",name:"Midnight Muse",category:"pop_icon",cost:130,emoji:"🌙",charm:30,voice:40,style:42,sparkle:28,power:"hint",powerDesc:"Reveals half the answer" },
+      { id:"pi5",name:"Crystal Siren",category:"pop_icon",cost:140,emoji:"💎",charm:35,voice:32,style:36,sparkle:40,power:"time",powerDesc:"+10 seconds on timed rounds" },
+
+      // Superstars (cost 200-260)
+      { id:"ss1",name:"Queen of Pop",category:"superstar",cost:200,emoji:"👑",charm:60,voice:48,style:40,sparkle:45,power:"multi",powerDesc:"1.7× XP multiplier" },
+      { id:"ss2",name:"Dance Empress",category:"superstar",cost:220,emoji:"💃",charm:45,voice:55,style:52,sparkle:42,power:"shield",powerDesc:"Protects two wrong answers" },
+      { id:"ss3",name:"Spotlight Phantom",category:"superstar",cost:240,emoji:"🌟",charm:50,voice:62,style:48,sparkle:38,power:"speed",powerDesc:"1.6× gem bonus" },
+      { id:"ss4",name:"Golden Voice Oracle",category:"superstar",cost:250,emoji:"🎙️",charm:58,voice:40,style:65,sparkle:50,power:"hint",powerDesc:"Shows full answer briefly" },
+      { id:"ss5",name:"Rhythm Guardian",category:"superstar",cost:260,emoji:"🎶",charm:42,voice:45,style:50,sparkle:68,power:"time",powerDesc:"+15 seconds on timed rounds" },
+
+      // Legends (cost 350-450)
+      { id:"lg1",name:"Supernova Sensation",category:"legend",cost:350,emoji:"💥",charm:78,voice:65,style:60,sparkle:55,power:"multi",powerDesc:"2× XP multiplier" },
+      { id:"lg2",name:"Celestial Songbird",category:"legend",cost:380,emoji:"🕊️",charm:60,voice:70,style:80,sparkle:62,power:"shield",powerDesc:"Protects three wrong answers" },
+      { id:"lg3",name:"Platinum Enchantress",category:"legend",cost:400,emoji:"💫",charm:72,voice:75,style:68,sparkle:58,power:"speed",powerDesc:"1.8× gem bonus" },
+      { id:"lg4",name:"Prism Visionary",category:"legend",cost:420,emoji:"🔮",charm:55,voice:60,style:88,sparkle:65,power:"hint",powerDesc:"Shows answer + explanation" },
+      { id:"lg5",name:"Diamond Duchess",category:"legend",cost:450,emoji:"💎",charm:65,voice:58,style:62,sparkle:85,power:"time",powerDesc:"+20 seconds on timed rounds" },
+
+      // Ultimate Icons (cost 600-800)
+      { id:"ui1",name:"Empress Eternal",category:"icon",cost:600,emoji:"☀️",charm:95,voice:85,style:80,sparkle:78,power:"multi",powerDesc:"2.5× XP multiplier" },
+      { id:"ui2",name:"Queen of Everything",category:"icon",cost:650,emoji:"🌀",charm:82,voice:80,style:95,sparkle:88,power:"shield",powerDesc:"Unlimited shields for one round" },
+      { id:"ui3",name:"Timeless Diva",category:"icon",cost:700,emoji:"⏳",charm:88,voice:98,style:85,sparkle:75,power:"speed",powerDesc:"2× gem bonus" },
+      { id:"ui4",name:"Galaxy Princess",category:"icon",cost:750,emoji:"🌌",charm:78,voice:82,style:99,sparkle:90,power:"hint",powerDesc:"Auto-solves one problem" },
+      { id:"ui5",name:"The One & Only",category:"icon",cost:800,emoji:"👑",charm:99,voice:92,style:90,sparkle:95,power:"multi",powerDesc:"3× XP multiplier" },
+    ];
+
+    const TROPHIES = [
+      { id:"t1",name:"First Note",desc:"Get your first answer correct",icon:"🎵",check:s=>s.totalCorrect>=1 },
+      { id:"t2",name:"Multiplication Star",desc:"Answer 10 multiplication problems correctly",icon:"✖️",check:s=>s.multiCorrect>=10 },
+      { id:"t3",name:"Division Diva",desc:"Answer 10 division problems correctly",icon:"➗",check:s=>s.divCorrect>=10 },
+      { id:"t4",name:"Fifty & Fabulous",desc:"Answer 50 problems correctly",icon:"⭐",check:s=>s.totalCorrect>=50 },
+      { id:"t5",name:"Century Queen",desc:"Answer 100 problems correctly",icon:"💯",check:s=>s.totalCorrect>=100 },
+      { id:"t6",name:"Math Superstar",desc:"Answer 500 problems correctly",icon:"🌟",check:s=>s.totalCorrect>=500 },
+      { id:"t7",name:"Perfect Performance",desc:"Get all 10 correct in a level",icon:"💎",check:s=>s.perfectRounds>=1 },
+      { id:"t8",name:"Fab Five Streak",desc:"Get 5 correct answers in a row",icon:"💖",check:s=>s.bestStreak>=5 },
+      { id:"t9",name:"Unstoppable Queen",desc:"Get 10 correct answers in a row",icon:"⚡",check:s=>s.bestStreak>=10 },
+      { id:"t10",name:"Opening Act",desc:"Complete all Beginner levels (1-10)",icon:"🌸",check:s=>s.levelsCompleted>=10 },
+      { id:"t11",name:"Rising Star",desc:"Complete all Intermediate levels (11-20)",icon:"🌺",check:s=>s.levelsCompleted>=20 },
+      { id:"t12",name:"Headliner",desc:"Complete all Advanced levels (21-30)",icon:"🎤",check:s=>s.levelsCompleted>=30 },
+      { id:"t13",name:"Main Stage",desc:"Complete all Hard levels (31-40)",icon:"🎪",check:s=>s.levelsCompleted>=40 },
+      { id:"t14",name:"Sold Out Tour",desc:"Complete all 50 levels",icon:"👑",check:s=>s.levelsCompleted>=50 },
+      { id:"t15",name:"Speed Queen",desc:"Complete a level in under 45 seconds",icon:"⏱️",check:s=>s.fastestLevel<=45 },
+      { id:"t16",name:"Fan Club",desc:"Own 5 cards",icon:"💌",check:s=>s.cardsOwned>=5 },
+      { id:"t17",name:"Ultimate Collector",desc:"Own 15 cards",icon:"🏰",check:s=>s.cardsOwned>=15 },
+      { id:"t18",name:"Glow Up",desc:"Evolve your first card",icon:"🧬",check:s=>s.cardsEvolved>=1 },
+      { id:"t19",name:"Devoted Fan",desc:"Complete 5 daily challenges",icon:"📅",check:s=>s.dailiesCompleted>=5 },
+      { id:"t20",name:"Weekend Warrior",desc:"Play on a Saturday or Sunday",icon:"🎀",check:s=>s.playedWeekend },
+    ];
+
+    // ============================================================
+    // HELPERS
+    // ============================================================
+    function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+    const TIER_NAMES=["Beginner","Intermediate","Advanced","Hard","Expert"];
+    function getTierName(level){return TIER_NAMES[Math.ceil(level/10)-1]||"Expert";}
+    function getTierColor(level){
+      const c=["#FFB6C1","#DDA0DD","#FF69B4","#FF6FB7","#FF4081"];
+      return c[Math.ceil(level/10)-1]||"#FF4081";
+    }
+
+    const GEMS_PER_CORRECT=5;
+    const GEMS_PERFECT_BONUS=15;
+    const OUTFIT_COSTS=[10,10,15,15,20];
+    const SAVE_KEY="princess_pop_academy_save";
+
+    function generateProblem(level,age){
+      const tier=Math.ceil(level/10);
+      const isMultiplication=Math.random()>0.4;
+      let a,b;
+      const ao=age-7;
+      if(isMultiplication){
+        switch(tier){
+          case 1:a=randInt(1+ao,5+ao*2);b=randInt(1,5+ao);break;
+          case 2:a=randInt(2+ao,8+ao);b=randInt(2,7+ao);break;
+          case 3:a=randInt(3+ao,10+ao);b=randInt(3,9+ao);break;
+          case 4:a=randInt(4+ao,12+ao);b=randInt(4,11+ao);break;
+          case 5:a=randInt(6+ao,15+ao);b=randInt(5,12+ao);break;
+          default:a=randInt(2,10);b=randInt(2,10);
+        }
+        return{question:`${a} × ${b}`,answer:a*b,type:"multiplication"};
+      }else{
+        switch(tier){
+          case 1:b=randInt(1+ao,5+ao);a=b*randInt(1,5+ao);break;
+          case 2:b=randInt(2,7+ao);a=b*randInt(2,7+ao);break;
+          case 3:b=randInt(2,9+ao);a=b*randInt(3,9+ao);break;
+          case 4:b=randInt(3,11+ao);a=b*randInt(4,11+ao);break;
+          case 5:b=randInt(4,12+ao);a=b*randInt(5,13+ao);break;
+          default:b=randInt(2,10);a=b*randInt(2,10);
+        }
+        return{question:`${a} ÷ ${b}`,answer:a/b,type:"division"};
+      }
+    }
+
+    function loadGame(){try{const d=localStorage.getItem(SAVE_KEY);return d?JSON.parse(d):null;}catch{return null;}}
+    function saveGame(state){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}}
+    function getDefaultState(){
+      return{name:"",age:7,gems:0,xp:0,currentLevel:1,levelsCompleted:0,levelResults:{},
+        ownedCards:[],evolvedCards:[],cardOutfits:{},activeCard:null,trophiesEarned:[],
+        totalCorrect:0,multiCorrect:0,divCorrect:0,perfectRounds:0,bestStreak:0,fastestLevel:9999,
+        cardsOwned:0,cardsEvolved:0,dailiesCompleted:0,playedWeekend:false,lastDailyDate:null,setupComplete:false};
+    }
+
+    // ============================================================
+    // SMALL COMPONENTS
+    // ============================================================
+    function Confetti({active}){
+      if(!active) return null;
+      const pieces=Array.from({length:40},(_,i)=>{
+        const colors=["#FF69B4","#FFB6C1","#DDA0DD","#FF4081","#E040FB","#FFD700","#FF80AB"];
+        return React.createElement('div',{key:i,style:{
+          position:"fixed",top:-20,left:`${Math.random()*100}%`,
+          width:6+Math.random()*8,height:6+Math.random()*8,
+          backgroundColor:colors[i%colors.length],
+          borderRadius:Math.random()>0.5?"50%":"2px",
+          animation:`confettiFall ${1+Math.random()*1.5}s ${Math.random()*0.5}s ease-in forwards`,
+          zIndex:10000,pointerEvents:"none",transform:`rotate(${Math.random()*360}deg)`
+        }});
+      });
+      return React.createElement(React.Fragment,null,...pieces);
+    }
+
+    function TrophyPopup({trophies,onClose}){
+      return React.createElement('div',{onClick:onClose,style:{
+        position:"fixed",top:0,left:0,right:0,bottom:0,zIndex:10001,
+        background:"rgba(0,0,0,0.7)",display:"flex",alignItems:"center",justifyContent:"center",
+        padding:20,backdropFilter:"blur(8px)"}},
+        React.createElement('div',{onClick:e=>e.stopPropagation(),style:{
+          background:"linear-gradient(135deg,#1a0a2e,#2d1b69)",borderRadius:24,padding:30,
+          maxWidth:360,width:"100%",textAlign:"center",animation:"slideUp 0.4s ease-out",
+          border:"2px solid rgba(255,105,180,0.3)",boxShadow:"0 0 40px rgba(255,105,180,0.2)"}},
+          React.createElement('div',{style:{fontSize:48,marginBottom:12}},"🏆"),
+          React.createElement('h2',{style:{fontSize:22,fontWeight:700,marginBottom:4,color:"#FF69B4"}},"Trophy Unlocked!"),
+          ...trophies.map(t=>React.createElement('div',{key:t.id,style:{
+            margin:"14px 0",padding:14,borderRadius:14,
+            background:"rgba(255,105,180,0.08)",border:"1px solid rgba(255,105,180,0.15)"}},
+            React.createElement('div',{style:{fontSize:32,marginBottom:6}},t.icon),
+            React.createElement('div',{style:{fontSize:16,fontWeight:600}},t.name),
+            React.createElement('div',{style:{fontSize:13,color:"rgba(255,255,255,0.5)"}},t.desc)
+          )),
+          React.createElement('button',{onClick:onClose,style:{
+            marginTop:14,padding:"12px 32px",borderRadius:14,fontSize:15,fontWeight:600,
+            background:"linear-gradient(135deg,#FF69B4,#FF4081)",color:"#fff"}},"Yay! 🎉")
+        )
+      );
+    }
+
+    // ============================================================
+    // TOP BAR
+    // ============================================================
+    function TopBar({gameState}){
+      return React.createElement('div',{style:{
+        position:"sticky",top:0,zIndex:100,background:"rgba(26,10,46,0.9)",backdropFilter:"blur(12px)",
+        padding:"10px 16px",display:"flex",alignItems:"center",justifyContent:"space-between",
+        borderBottom:"1px solid rgba(255,105,180,0.1)"}},
+        React.createElement('div',{style:{display:"flex",alignItems:"center",gap:8}},
+          React.createElement('span',{style:{fontSize:22}},"👑"),
+          React.createElement('span',{style:{fontWeight:600,fontSize:15}},gameState.name)
+        ),
+        React.createElement('div',{style:{display:"flex",gap:14,alignItems:"center"}},
+          React.createElement('div',{style:{display:"flex",alignItems:"center",gap:4,background:"rgba(255,105,180,0.12)",padding:"5px 12px",borderRadius:20,fontSize:14}},
+            React.createElement('span',null,"💎"),
+            React.createElement('span',{style:{fontWeight:600,color:"#FF69B4"}},gameState.gems)
+          ),
+          React.createElement('div',{style:{display:"flex",alignItems:"center",gap:4,background:"rgba(221,160,221,0.12)",padding:"5px 12px",borderRadius:20,fontSize:14}},
+            React.createElement('span',null,"⚡"),
+            React.createElement('span',{style:{fontWeight:600,color:"#DDA0DD"}},gameState.xp+" XP")
+          )
+        )
+      );
+    }
+
+    // ============================================================
+    // NAV BAR
+    // ============================================================
+    function NavBar({screen,setScreen}){
+      const items=[{id:"home",icon:"🏠",label:"Home"},{id:"levels",icon:"🎵",label:"Levels"},
+        {id:"store",icon:"🛍️",label:"Store"},{id:"collection",icon:"💌",label:"Collection"},{id:"trophies",icon:"🏆",label:"Trophies"}];
+      return React.createElement('div',{style:{
+        position:"fixed",bottom:0,left:0,right:0,zIndex:100,background:"rgba(26,10,46,0.95)",
+        backdropFilter:"blur(12px)",display:"flex",justifyContent:"space-around",padding:"6px 0 12px",
+        borderTop:"1px solid rgba(255,105,180,0.1)"}},
+        ...items.map(item=>React.createElement('button',{key:item.id,onClick:()=>setScreen(item.id),style:{
+          display:"flex",flexDirection:"column",alignItems:"center",gap:2,background:"none",
+          padding:"6px 14px",borderRadius:12,opacity:screen===item.id?1:0.5}},
+          React.createElement('span',{style:{fontSize:20}},item.icon),
+          React.createElement('span',{style:{fontSize:10,fontWeight:500,color:screen===item.id?"#FF69B4":"#fff"}},item.label)
+        ))
+      );
+    }
+
+    // ============================================================
+    // SETUP SCREEN
+    // ============================================================
+    function SetupScreen({onComplete}){
+      const [step,setStep]=useState(0);
+      const [name,setName]=useState("");
+      const [age,setAge]=useState(8);
+      const [starterCard,setStarterCard]=useState(null);
+      const starters=CARDS.filter(d=>d.category==="princess");
+
+      if(step===0){
+        return React.createElement('div',{style:{minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",padding:20,position:"relative",zIndex:1}},
+          React.createElement('div',{style:{background:"rgba(255,255,255,0.06)",borderRadius:24,padding:40,maxWidth:480,width:"100%",textAlign:"center",animation:"slideUp 0.5s ease-out",backdropFilter:"blur(10px)",border:"1px solid rgba(255,105,180,0.15)"}},
+            React.createElement('div',{style:{fontSize:64,marginBottom:16,animation:"float 3s ease-in-out infinite"}},"👑"),
+            React.createElement('h1',{style:{fontSize:28,fontWeight:700,marginBottom:8,background:"linear-gradient(90deg,#FF69B4,#DDA0DD,#FFD700)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}},"Princess Pop Academy"),
+            React.createElement('p',{style:{color:"rgba(255,255,255,0.7)",marginBottom:28,fontSize:15}},"Solve math problems. Collect stars. Become a legend! ✨"),
+            React.createElement('div',{style:{marginBottom:20}},
+              React.createElement('label',{style:{display:"block",marginBottom:8,fontSize:14,color:"rgba(255,255,255,0.6)",textAlign:"left"}},"What's your name, superstar?"),
+              React.createElement('input',{value:name,onChange:e=>setName(e.target.value),placeholder:"Enter your name...",
+                style:{width:"100%",padding:"14px 18px",borderRadius:14,border:"2px solid rgba(255,105,180,0.2)",background:"rgba(255,255,255,0.06)",color:"#fff",fontSize:17,outline:"none"}})
+            ),
+            React.createElement('div',{style:{marginBottom:28}},
+              React.createElement('label',{style:{display:"block",marginBottom:8,fontSize:14,color:"rgba(255,255,255,0.6)",textAlign:"left"}},"How old are you?"),
+              React.createElement('div',{style:{display:"flex",gap:8,justifyContent:"center"}},
+                ...[7,8,9,10,11].map(a=>React.createElement('button',{key:a,onClick:()=>setAge(a),style:{
+                  width:52,height:52,borderRadius:14,fontSize:18,fontWeight:600,
+                  background:age===a?"linear-gradient(135deg,#FF69B4,#FF4081)":"rgba(255,255,255,0.08)",
+                  color:age===a?"#fff":"rgba(255,255,255,0.7)",
+                  border:age===a?"none":"1px solid rgba(255,255,255,0.12)"}},a))
+              )
+            ),
+            React.createElement('button',{onClick:()=>name.trim()&&setStep(1),disabled:!name.trim(),style:{
+              width:"100%",padding:"15px 0",borderRadius:14,fontSize:17,fontWeight:600,
+              background:name.trim()?"linear-gradient(135deg,#FF69B4,#FF4081)":"rgba(255,255,255,0.1)",
+              color:name.trim()?"#fff":"rgba(255,255,255,0.3)"}},"Choose Your Princess →")
+          )
+        );
+      }
+
+      return React.createElement('div',{style:{minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",padding:20,position:"relative",zIndex:1}},
+        React.createElement('div',{style:{background:"rgba(255,255,255,0.06)",borderRadius:24,padding:40,maxWidth:480,width:"100%",textAlign:"center",animation:"slideUp 0.5s ease-out",backdropFilter:"blur(10px)",border:"1px solid rgba(255,105,180,0.15)"}},
+          React.createElement('h2',{style:{fontSize:22,fontWeight:600,marginBottom:6}},"Choose Your Starter Princess!"),
+          React.createElement('p',{style:{color:"rgba(255,255,255,0.6)",marginBottom:20,fontSize:14}},"Every pop star journey begins with a princess 👸"),
+          React.createElement('div',{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:20}},
+            ...starters.map(d=>React.createElement('button',{key:d.id,onClick:()=>setStarterCard(d.id),style:{
+              padding:14,borderRadius:16,textAlign:"center",
+              background:starterCard===d.id?"linear-gradient(135deg,rgba(255,105,180,0.25),rgba(255,182,193,0.15))":"rgba(255,255,255,0.06)",
+              border:starterCard===d.id?"2px solid #FF69B4":"1px solid rgba(255,255,255,0.1)"}},
+              React.createElement('div',{style:{fontSize:36,marginBottom:6}},d.emoji),
+              React.createElement('div',{style:{fontSize:14,fontWeight:600,marginBottom:3}},d.name),
+              React.createElement('div',{style:{fontSize:11,color:"rgba(255,255,255,0.5)"}},d.powerDesc)
+            ))
+          ),
+          React.createElement('button',{onClick:()=>starterCard&&onComplete(name,age,starterCard),disabled:!starterCard,style:{
+            width:"100%",padding:"15px 0",borderRadius:14,fontSize:17,fontWeight:600,
+            background:starterCard?"linear-gradient(135deg,#FF69B4,#FF4081)":"rgba(255,255,255,0.1)",
+            color:starterCard?"#fff":"rgba(255,255,255,0.3)"}},"Begin Your Journey! ✨")
+        )
+      );
+    }
+
+    // ============================================================
+    // HOME SCREEN
+    // ============================================================
+    function HomeScreen({gameState,setScreen}){
+      const activeCardData=CARDS.find(d=>d.id===gameState.activeCard);
+      const isEvolved=gameState.evolvedCards.includes(gameState.activeCard);
+      const progress=(gameState.levelsCompleted/50)*100;
+      const canDoDaily=(()=>{const today=new Date().toDateString();return gameState.lastDailyDate!==today;})();
+
+      return React.createElement('div',{style:{padding:"20px 16px 100px",maxWidth:500,margin:"0 auto"}},
+        React.createElement('div',{style:{background:"linear-gradient(135deg,rgba(255,105,180,0.12),rgba(221,160,221,0.08))",borderRadius:20,padding:24,marginBottom:20,textAlign:"center",border:"1px solid rgba(255,105,180,0.15)",animation:"slideUp 0.4s ease-out"}},
+          React.createElement('h1',{style:{fontSize:24,fontWeight:700,marginBottom:4}},`Hey ${gameState.name}! 💖`),
+          React.createElement('p',{style:{color:"rgba(255,255,255,0.6)",fontSize:14}},`Level ${gameState.currentLevel} • ${getTierName(gameState.currentLevel)} Stage`),
+          React.createElement('div',{style:{marginTop:16}},
+            React.createElement('div',{style:{display:"flex",justifyContent:"space-between",fontSize:12,color:"rgba(255,255,255,0.5)",marginBottom:6}},
+              React.createElement('span',null,"Tour Progress"),
+              React.createElement('span',null,`${gameState.levelsCompleted}/50 shows`)
+            ),
+            React.createElement('div',{style:{height:10,background:"rgba(255,255,255,0.08)",borderRadius:10,overflow:"hidden"}},
+              React.createElement('div',{style:{height:"100%",borderRadius:10,width:`${progress}%`,background:"linear-gradient(90deg,#FF69B4,#DDA0DD,#FFD700)",transition:"width 0.5s"}})
+            )
+          )
+        ),
+        activeCardData&&React.createElement('div',{style:{background:"rgba(255,255,255,0.05)",borderRadius:20,padding:20,marginBottom:16,display:"flex",alignItems:"center",gap:16,border:"1px solid rgba(255,105,180,0.08)",animation:"slideUp 0.5s ease-out"}},
+          React.createElement('div',{style:{width:60,height:60,borderRadius:16,display:"flex",alignItems:"center",justifyContent:"center",background:CARD_CATEGORIES.find(c=>c.id===activeCardData.category)?.bgGrad,fontSize:32,animation:"float 3s ease-in-out infinite"}},activeCardData.emoji),
+          React.createElement('div',null,
+            React.createElement('div',{style:{fontSize:16,fontWeight:600}},(isEvolved?"✦ ":"")+activeCardData.name+(isEvolved?" ★":"" )),
+            React.createElement('div',{style:{fontSize:12,color:"rgba(255,255,255,0.5)"}},"Active Card • "+activeCardData.powerDesc)
+          )
+        ),
+        React.createElement('div',{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,animation:"slideUp 0.6s ease-out"}},
+          React.createElement('button',{onClick:()=>setScreen("levels"),style:{padding:20,borderRadius:18,textAlign:"center",background:"linear-gradient(135deg,#FF69B4,#FF4081)",color:"#fff"}},
+            React.createElement('div',{style:{fontSize:28,marginBottom:6}},"🎵"),
+            React.createElement('div',{style:{fontWeight:600,fontSize:15}},`Play Level ${gameState.currentLevel}`)
+          ),
+          React.createElement('button',{onClick:()=>canDoDaily&&setScreen("daily"),style:{padding:20,borderRadius:18,textAlign:"center",background:canDoDaily?"linear-gradient(135deg,#DDA0DD,#9B59B6)":"rgba(255,255,255,0.06)",color:canDoDaily?"#fff":"rgba(255,255,255,0.3)"}},
+            React.createElement('div',{style:{fontSize:28,marginBottom:6}},canDoDaily?"🎯":"✅"),
+            React.createElement('div',{style:{fontWeight:600,fontSize:15}},canDoDaily?"Daily Challenge":"Done Today!")
+          ),
+          React.createElement('button',{onClick:()=>setScreen("store"),style:{padding:20,borderRadius:18,textAlign:"center",background:"linear-gradient(135deg,#E040FB,#7B1FA2)",color:"#fff"}},
+            React.createElement('div',{style:{fontSize:28,marginBottom:6}},"🛍️"),
+            React.createElement('div',{style:{fontWeight:600,fontSize:15}},"Card Shop")
+          ),
+          React.createElement('button',{onClick:()=>setScreen("trophies"),style:{padding:20,borderRadius:18,textAlign:"center",background:"linear-gradient(135deg,#FFD700,#FF8F00)",color:"#1a1a2e"}},
+            React.createElement('div',{style:{fontSize:28,marginBottom:6}},"🏆"),
+            React.createElement('div',{style:{fontWeight:600,fontSize:15}},`${gameState.trophiesEarned.length}/20 Trophies`)
+          )
+        )
+      );
+    }
+
+    // ============================================================
+    // LEVELS SCREEN
+    // ============================================================
+    function LevelsScreen({gameState,setScreen,setPlayLevel}){
+      const stageNames=["Opening Act","Rising Star","Headliner","Main Stage","World Tour"];
+      return React.createElement('div',{style:{padding:"20px 16px 100px",maxWidth:500,margin:"0 auto"}},
+        React.createElement('h2',{style:{fontSize:22,fontWeight:700,marginBottom:20}},"🎵 Your Tour"),
+        ...TIER_NAMES.map((tier,ti)=>React.createElement('div',{key:tier,style:{marginBottom:20}},
+          React.createElement('div',{style:{fontSize:14,fontWeight:600,color:getTierColor(ti*10+1),marginBottom:10,textTransform:"uppercase",letterSpacing:1}},
+            `${stageNames[ti]} (Levels ${ti*10+1}–${ti*10+10})`),
+          React.createElement('div',{style:{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:8}},
+            ...Array.from({length:10},(_,i)=>{
+              const lvl=ti*10+i+1;
+              const completed=gameState.levelResults[lvl]?.completed;
+              const perfect=gameState.levelResults[lvl]?.perfect;
+              const unlocked=lvl<=gameState.currentLevel;
+              return React.createElement('button',{key:lvl,onClick:()=>{if(unlocked){setPlayLevel(lvl);setScreen("play");}},style:{
+                width:"100%",aspectRatio:"1",borderRadius:14,fontSize:16,fontWeight:600,
+                background:perfect?"linear-gradient(135deg,#FFD700,#FF8F00)":completed?"linear-gradient(135deg,#FF69B4,#FF4081)":unlocked?"rgba(255,255,255,0.1)":"rgba(255,255,255,0.03)",
+                color:!unlocked?"rgba(255,255,255,0.2)":"#fff",
+                border:perfect?"2px solid #FFD700":completed?"2px solid #FF69B4":"1px solid rgba(255,255,255,0.08)",
+                position:"relative"}},
+                !unlocked?"🔒":lvl,
+                perfect&&React.createElement('span',{style:{position:"absolute",top:-4,right:-4,fontSize:12}},"⭐")
+              );
+            })
+          )
+        ))
+      );
+    }
+
+    // ============================================================
+    // PLAY SCREEN
+    // ============================================================
+    function PlayScreen({gameState,updateState,setScreen,triggerConfetti,playLevel}){
+      const levelRef=useRef(playLevel||gameState.currentLevel);
+      const level=levelRef.current;
+      const [problems]=useState(()=>Array.from({length:10},()=>generateProblem(level,gameState.age)));
+      const [currentQ,setCurrentQ]=useState(0);
+      const [answer,setAnswer]=useState("");
+      const [feedback,setFeedback]=useState(null);
+      const [score,setScore]=useState(0);
+      const [streak,setStreak]=useState(0);
+      const [results,setResults]=useState([]);
+      const [done,setDone]=useState(false);
+      const startTime=useRef(Date.now());
+      const inputRef=useRef(null);
+
+      useEffect(()=>{if(inputRef.current&&!done&&!feedback) inputRef.current.focus();},[currentQ,feedback,done]);
+
+      const finishLevel=useCallback((finalResults,finalScore,finalStreak)=>{
+        const isPerfect=finalScore===10;
+        const xpEarned=finalScore*10+(isPerfect?50:0);
+        const gemsEarned=finalScore*GEMS_PER_CORRECT+(isPerfect?GEMS_PERFECT_BONUS:0);
+        const elapsed=Math.floor((Date.now()-startTime.current)/1000);
+        let multiCount=0,divCount=0;
+        finalResults.forEach((r,i)=>{if(r){if(problems[i].type==="multiplication")multiCount++;else divCount++;}});
+        updateState(prev=>{
+          const ns={...prev};
+          ns.xp+=xpEarned;ns.gems+=gemsEarned;ns.totalCorrect+=finalScore;
+          ns.multiCorrect+=multiCount;ns.divCorrect+=divCount;
+          if(isPerfect)ns.perfectRounds+=1;
+          ns.bestStreak=Math.max(ns.bestStreak,finalStreak);
+          if(elapsed<ns.fastestLevel)ns.fastestLevel=elapsed;
+          ns.levelResults={...ns.levelResults,[level]:{completed:true,perfect:isPerfect,score:finalScore,time:elapsed}};
+          if(level>=ns.currentLevel&&finalScore>=6){ns.currentLevel=Math.min(level+1,51);ns.levelsCompleted=Math.max(ns.levelsCompleted,level);}
+          return ns;
+        });
+        if(isPerfect)triggerConfetti();
+        setDone(true);
+      },[level,problems,updateState,triggerConfetti]);
+
+      const submit=useCallback(()=>{
+        if(feedback||answer.trim()==="")return;
+        const correct=parseFloat(answer)===problems[currentQ].answer;
+        setFeedback(correct?"correct":"wrong");
+        const newResults=[...results,correct];
+        setResults(newResults);
+        const newScore=score+(correct?1:0);
+        if(correct)setScore(newScore);
+        const newStreak=correct?streak+1:0;
+        setStreak(newStreak);
+        setTimeout(()=>{
+          setFeedback(null);setAnswer("");
+          if(currentQ<9){setCurrentQ(c=>c+1);}
+          else{finishLevel(newResults,newScore,newStreak);}
+        },correct?800:2000);
+      },[answer,currentQ,feedback,problems,results,score,streak,finishLevel]);
+
+      if(done){
+        const finalScore=results.filter(Boolean).length;
+        const isPerfect=finalScore===10;
+        const xpEarned=finalScore*10+(isPerfect?50:0);
+        const gemsEarned=finalScore*GEMS_PER_CORRECT+(isPerfect?GEMS_PERFECT_BONUS:0);
+        return React.createElement('div',{style:{padding:"40px 16px 100px",maxWidth:500,margin:"0 auto",textAlign:"center"}},
+          React.createElement('div',{style:{fontSize:64,marginBottom:12,animation:"float 2s ease-in-out infinite"}},isPerfect?"🌟":finalScore>=7?"🎉":finalScore>=4?"💖":"💪"),
+          React.createElement('h2',{style:{fontSize:26,fontWeight:700,marginBottom:4}},isPerfect?"PERFECT SHOW!":finalScore>=7?"Amazing!":finalScore>=4?"Good Try!":"Keep Going!"),
+          React.createElement('p',{style:{color:"rgba(255,255,255,0.6)",marginBottom:24}},`Level ${level} • ${getTierName(level)}`),
+          React.createElement('div',{style:{display:"flex",justifyContent:"center",gap:20,marginBottom:30}},
+            React.createElement('div',{style:{textAlign:"center"}},React.createElement('div',{style:{fontSize:28,fontWeight:700,color:"#DDA0DD"}},`${finalScore}/10`),React.createElement('div',{style:{fontSize:12,color:"rgba(255,255,255,0.5)"}},"Correct")),
+            React.createElement('div',{style:{textAlign:"center"}},React.createElement('div',{style:{fontSize:28,fontWeight:700,color:"#DDA0DD"}},`+${xpEarned}`),React.createElement('div',{style:{fontSize:12,color:"rgba(255,255,255,0.5)"}},"XP")),
+            React.createElement('div',{style:{textAlign:"center"}},React.createElement('div',{style:{fontSize:28,fontWeight:700,color:"#FF69B4"}},`+${gemsEarned}`),React.createElement('div',{style:{fontSize:12,color:"rgba(255,255,255,0.5)"}},"Gems"))
+          ),
+          React.createElement('div',{style:{display:"flex",justifyContent:"center",gap:6,marginBottom:30,flexWrap:"wrap"}},
+            ...results.map((r,i)=>React.createElement('div',{key:i,style:{width:36,height:36,borderRadius:10,display:"flex",alignItems:"center",justifyContent:"center",background:r?"rgba(255,105,180,0.2)":"rgba(255,107,107,0.2)",border:`1px solid ${r?"#FF69B4":"#FF6B6B"}`,fontSize:16}},r?"✓":"✗"))
+          ),
+          React.createElement('div',{style:{display:"flex",gap:10,justifyContent:"center"}},
+            React.createElement('button',{onClick:()=>setScreen("levels"),style:{padding:"14px 28px",borderRadius:14,fontSize:15,fontWeight:600,background:"rgba(255,255,255,0.1)",color:"#fff"}},"Back to Tour"),
+            React.createElement('button',{onClick:()=>setScreen("home"),style:{padding:"14px 28px",borderRadius:14,fontSize:15,fontWeight:600,background:"linear-gradient(135deg,#FF69B4,#FF4081)",color:"#fff"}},"Home")
+          )
+        );
+      }
+
+      const prob=problems[currentQ];
+      return React.createElement('div',{style:{padding:"20px 16px 100px",maxWidth:500,margin:"0 auto"}},
+        React.createElement('div',{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}},
+          React.createElement('button',{onClick:()=>setScreen("levels"),style:{background:"rgba(255,255,255,0.08)",padding:"8px 16px",borderRadius:12,color:"#fff",fontSize:14}},"← Back"),
+          React.createElement('div',{style:{fontSize:14,fontWeight:600,color:getTierColor(level)}},`Level ${level} • ${getTierName(level)}`)
+        ),
+        React.createElement('div',{style:{display:"flex",gap:4,marginBottom:24,justifyContent:"center"}},
+          ...Array.from({length:10},(_,i)=>React.createElement('div',{key:i,style:{
+            width:i===currentQ?28:10,height:10,borderRadius:5,
+            background:i<currentQ?(results[i]?"#FF69B4":"#FF6B6B"):i===currentQ?"#FFD700":"rgba(255,255,255,0.15)",
+            transition:"all 0.3s"}}))
+        ),
+        streak>=3&&React.createElement('div',{style:{textAlign:"center",marginBottom:12,fontSize:13,fontWeight:600,color:"#FF69B4",animation:"pulse 1s ease-in-out infinite"}},`💖 ${streak} Streak!`),
+        React.createElement('div',{style:{background:"rgba(255,255,255,0.06)",borderRadius:24,padding:32,textAlign:"center",marginBottom:20,border:"1px solid rgba(255,105,180,0.08)",animation:feedback==="wrong"?"shake 0.4s":"none",boxShadow:feedback==="correct"?"0 0 30px rgba(255,105,180,0.3)":feedback==="wrong"?"0 0 30px rgba(255,107,107,0.3)":"none"}},
+          React.createElement('div',{style:{fontSize:12,color:"rgba(255,255,255,0.4)",marginBottom:8,textTransform:"uppercase",letterSpacing:1}},`Question ${currentQ+1} of 10`),
+          React.createElement('div',{style:{fontSize:42,fontWeight:700,marginBottom:8,letterSpacing:2}},prob.question),
+          React.createElement('div',{style:{fontSize:42,fontWeight:700,color:"rgba(255,255,255,0.3)"}},"= ?")
+        ),
+        React.createElement('div',{style:{display:"flex",gap:10}},
+          React.createElement('input',{ref:inputRef,type:"number",value:answer,onChange:e=>setAnswer(e.target.value),onKeyDown:e=>e.key==="Enter"&&submit(),disabled:!!feedback,placeholder:"Your answer...",
+            style:{flex:1,padding:"16px 20px",borderRadius:16,fontSize:20,fontWeight:600,background:"rgba(255,255,255,0.08)",border:"2px solid rgba(255,105,180,0.15)",color:"#fff",textAlign:"center",outline:"none"}}),
+          React.createElement('button',{onClick:submit,disabled:!!feedback||!answer.trim(),style:{padding:"16px 24px",borderRadius:16,fontSize:18,fontWeight:600,background:answer.trim()&&!feedback?"linear-gradient(135deg,#FF69B4,#FF4081)":"rgba(255,255,255,0.06)",color:answer.trim()&&!feedback?"#fff":"rgba(255,255,255,0.2)"}},"✓")
+        ),
+        feedback&&React.createElement('div',{style:{marginTop:16,padding:16,borderRadius:16,textAlign:"center",background:feedback==="correct"?"rgba(255,105,180,0.15)":"rgba(255,107,107,0.15)",border:`1px solid ${feedback==="correct"?"rgba(255,105,180,0.3)":"rgba(255,107,107,0.3)"}`,animation:"slideUp 0.3s ease-out"}},
+          feedback==="correct"?
+            React.createElement('span',{style:{fontSize:18,fontWeight:600,color:"#FF69B4"}},`✨ Correct! +10 XP +${GEMS_PER_CORRECT} Gems`):
+            React.createElement('div',null,
+              React.createElement('div',{style:{fontSize:18,fontWeight:600,color:"#FF6B6B",marginBottom:6}},"Not quite!"),
+              React.createElement('div',{style:{fontSize:15,color:"rgba(255,255,255,0.7)"}},prob.question+" = ",React.createElement('strong',null,prob.answer))
+            )
+        )
+      );
+    }
+
+    // ============================================================
+    // DAILY CHALLENGE
+    // ============================================================
+    function DailyScreen({gameState,updateState,setScreen,triggerConfetti}){
+      const [problems]=useState(()=>Array.from({length:10},()=>generateProblem(Math.max(1,gameState.currentLevel-5),gameState.age)));
+      const [currentQ,setCurrentQ]=useState(0);
+      const [answer,setAnswer]=useState("");
+      const [feedback,setFeedback]=useState(null);
+      const [score,setScore]=useState(0);
+      const [results,setResults]=useState([]);
+      const [done,setDone]=useState(false);
+      const inputRef=useRef(null);
+
+      useEffect(()=>{if(inputRef.current&&!done&&!feedback)inputRef.current.focus();},[currentQ,feedback,done]);
+
+      const finishDaily=useCallback((finalResults,finalScore)=>{
+        const gemsEarned=finalScore*4;
+        let multiCount=0,divCount=0;
+        finalResults.forEach((r,i)=>{if(r){if(problems[i].type==="multiplication")multiCount++;else divCount++;}});
+        updateState(prev=>({...prev,gems:prev.gems+gemsEarned,totalCorrect:prev.totalCorrect+finalScore,
+          multiCorrect:prev.multiCorrect+multiCount,divCorrect:prev.divCorrect+divCount,
+          dailiesCompleted:prev.dailiesCompleted+1,lastDailyDate:new Date().toDateString()}));
+        if(finalScore===10)triggerConfetti();
+        setDone(true);
+      },[problems,updateState,triggerConfetti]);
+
+      const submit=useCallback(()=>{
+        if(feedback||answer.trim()==="")return;
+        const correct=parseFloat(answer)===problems[currentQ].answer;
+        setFeedback(correct?"correct":"wrong");
+        const newResults=[...results,correct];
+        setResults(newResults);
+        const newScore=score+(correct?1:0);
+        if(correct)setScore(newScore);
+        setTimeout(()=>{
+          setFeedback(null);setAnswer("");
+          if(currentQ<9){setCurrentQ(c=>c+1);}
+          else{finishDaily(newResults,newScore);}
+        },correct?800:2000);
+      },[answer,currentQ,feedback,problems,results,score,finishDaily]);
+
+      if(done){
+        const finalScore=results.filter(Boolean).length;
+        return React.createElement('div',{style:{padding:"40px 16px 100px",maxWidth:500,margin:"0 auto",textAlign:"center"}},
+          React.createElement('div',{style:{fontSize:64,marginBottom:12}},"🎯"),
+          React.createElement('h2',{style:{fontSize:24,fontWeight:700,marginBottom:12}},"Daily Challenge Complete!"),
+          React.createElement('div',{style:{fontSize:20,fontWeight:600,color:"#FF69B4",marginBottom:24}},`+${finalScore*4} Gems Earned!`),
+          React.createElement('button',{onClick:()=>setScreen("home"),style:{padding:"14px 28px",borderRadius:14,fontSize:15,fontWeight:600,background:"linear-gradient(135deg,#FF69B4,#FF4081)",color:"#fff"}},"Back Home")
+        );
+      }
+
+      const prob=problems[currentQ];
+      return React.createElement('div',{style:{padding:"20px 16px 100px",maxWidth:500,margin:"0 auto"}},
+        React.createElement('div',{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}},
+          React.createElement('button',{onClick:()=>setScreen("home"),style:{background:"rgba(255,255,255,0.08)",padding:"8px 16px",borderRadius:12,color:"#fff",fontSize:14}},"← Back"),
+          React.createElement('div',{style:{fontSize:14,fontWeight:600,color:"#DDA0DD"}},"🎯 Daily Challenge")
+        ),
+        React.createElement('div',{style:{display:"flex",gap:4,marginBottom:24,justifyContent:"center"}},
+          ...Array.from({length:10},(_,i)=>React.createElement('div',{key:i,style:{width:i===currentQ?28:10,height:10,borderRadius:5,background:i<currentQ?(results[i]?"#FF69B4":"#FF6B6B"):i===currentQ?"#DDA0DD":"rgba(255,255,255,0.15)",transition:"all 0.3s"}}))
+        ),
+        React.createElement('div',{style:{background:"rgba(255,255,255,0.06)",borderRadius:24,padding:32,textAlign:"center",marginBottom:20,border:"1px solid rgba(255,105,180,0.08)",animation:feedback==="wrong"?"shake 0.4s":"none"}},
+          React.createElement('div',{style:{fontSize:12,color:"rgba(255,255,255,0.4)",marginBottom:8}},`Question ${currentQ+1}/10`),
+          React.createElement('div',{style:{fontSize:42,fontWeight:700,marginBottom:8}},prob.question),
+          React.createElement('div',{style:{fontSize:42,fontWeight:700,color:"rgba(255,255,255,0.3)"}},"= ?")
+        ),
+        React.createElement('div',{style:{display:"flex",gap:10}},
+          React.createElement('input',{ref:inputRef,type:"number",value:answer,onChange:e=>setAnswer(e.target.value),onKeyDown:e=>e.key==="Enter"&&submit(),disabled:!!feedback,placeholder:"Your answer...",
+            style:{flex:1,padding:"16px 20px",borderRadius:16,fontSize:20,fontWeight:600,background:"rgba(255,255,255,0.08)",border:"2px solid rgba(255,105,180,0.15)",color:"#fff",textAlign:"center",outline:"none"}}),
+          React.createElement('button',{onClick:submit,disabled:!!feedback||!answer.trim(),style:{padding:"16px 24px",borderRadius:16,fontSize:18,fontWeight:600,background:answer.trim()&&!feedback?"linear-gradient(135deg,#DDA0DD,#9B59B6)":"rgba(255,255,255,0.06)",color:answer.trim()&&!feedback?"#fff":"rgba(255,255,255,0.2)"}},"✓")
+        ),
+        feedback&&React.createElement('div',{style:{marginTop:16,padding:16,borderRadius:16,textAlign:"center",background:feedback==="correct"?"rgba(255,105,180,0.15)":"rgba(255,107,107,0.15)",border:`1px solid ${feedback==="correct"?"rgba(255,105,180,0.3)":"rgba(255,107,107,0.3)"}`}},
+          feedback==="correct"?
+            React.createElement('span',{style:{fontSize:18,fontWeight:600,color:"#FF69B4"}},"✨ Correct! +4 Gems"):
+            React.createElement('div',null,
+              React.createElement('div',{style:{fontSize:18,fontWeight:600,color:"#FF6B6B",marginBottom:6}},"Not quite!"),
+              React.createElement('div',{style:{fontSize:15,color:"rgba(255,255,255,0.7)"}},prob.question+" = ",React.createElement('strong',null,prob.answer))
+            )
+        )
+      );
+    }
+
+    // ============================================================
+    // STORE SCREEN
+    // ============================================================
+    function StoreScreen({gameState,updateState}){
+      const [selectedCat,setSelectedCat]=useState("princess");
+      const [selectedCard,setSelectedCard]=useState(null);
+      const filteredCards=CARDS.filter(d=>d.category===selectedCat);
+      const cat=CARD_CATEGORIES.find(c=>c.id===selectedCat);
+
+      const buyCard=(card)=>{
+        if(gameState.gems<card.cost||gameState.ownedCards.includes(card.id))return;
+        updateState(prev=>({...prev,gems:prev.gems-card.cost,ownedCards:[...prev.ownedCards,card.id],cardsOwned:prev.cardsOwned+1}));
+      };
+
+      return React.createElement('div',{style:{padding:"20px 16px 100px",maxWidth:500,margin:"0 auto"}},
+        React.createElement('h2',{style:{fontSize:22,fontWeight:700,marginBottom:4}},"🛍️ Card Shop"),
+        React.createElement('p',{style:{color:"rgba(255,255,255,0.5)",fontSize:13,marginBottom:16}},"Collect your favorite princesses & pop stars!"),
+        React.createElement('div',{style:{display:"flex",gap:6,overflowX:"auto",marginBottom:20,paddingBottom:4}},
+          ...CARD_CATEGORIES.map(c=>React.createElement('button',{key:c.id,onClick:()=>setSelectedCat(c.id),style:{
+            padding:"8px 14px",borderRadius:12,fontSize:12,fontWeight:600,whiteSpace:"nowrap",
+            background:selectedCat===c.id?c.bgGrad:"rgba(255,255,255,0.06)",color:"#fff",
+            border:selectedCat===c.id?"none":"1px solid rgba(255,255,255,0.08)"}},c.name))
+        ),
+        React.createElement('div',{style:{display:"grid",gap:12}},
+          ...filteredCards.map(d=>{
+            const owned=gameState.ownedCards.includes(d.id);
+            const canAfford=gameState.gems>=d.cost;
+            return React.createElement('div',{key:d.id,onClick:()=>setSelectedCard(selectedCard===d.id?null:d.id),style:{
+              background:"rgba(255,255,255,0.06)",borderRadius:18,padding:16,
+              border:owned?`2px solid ${cat.color}`:"1px solid rgba(255,255,255,0.08)",cursor:"pointer",transition:"all 0.2s"}},
+              React.createElement('div',{style:{display:"flex",alignItems:"center",gap:14}},
+                React.createElement('div',{style:{width:52,height:52,borderRadius:14,display:"flex",alignItems:"center",justifyContent:"center",background:cat.bgGrad,fontSize:28}},d.emoji),
+                React.createElement('div',{style:{flex:1}},
+                  React.createElement('div',{style:{fontWeight:600,fontSize:15}},d.name),
+                  React.createElement('div',{style:{fontSize:11,color:"rgba(255,255,255,0.5)"}},d.powerDesc)
+                ),
+                React.createElement('div',{style:{textAlign:"right"}},
+                  owned?React.createElement('span',{style:{fontSize:12,fontWeight:600,color:"#FF69B4"}},"✓ Owned"):
+                  React.createElement('span',{style:{fontSize:14,fontWeight:600,color:canAfford?"#FF69B4":"rgba(255,255,255,0.3)"}},`💎 ${d.cost}`)
+                )
+              ),
+              selectedCard===d.id&&React.createElement('div',{style:{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,0.08)"}},
+                React.createElement('div',{style:{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:8,marginBottom:14}},
+                  ...[["💖","Charm",d.charm],["🎤","Voice",d.voice],["👗","Style",d.style],["✨","Sparkle",d.sparkle]].map(([icon,label,val])=>
+                    React.createElement('div',{key:label,style:{textAlign:"center"}},
+                      React.createElement('div',{style:{fontSize:16}},icon),
+                      React.createElement('div',{style:{fontSize:11,color:"rgba(255,255,255,0.4)"}},label),
+                      React.createElement('div',{style:{fontSize:14,fontWeight:600}},val)
+                    )
+                  )
+                ),
+                !owned&&React.createElement('button',{onClick:e=>{e.stopPropagation();buyCard(d);},disabled:!canAfford,style:{
+                  width:"100%",padding:"12px 0",borderRadius:12,fontSize:14,fontWeight:600,
+                  background:canAfford?"linear-gradient(135deg,#FF69B4,#FF4081)":"rgba(255,255,255,0.06)",
+                  color:canAfford?"#fff":"rgba(255,255,255,0.3)"}},
+                  canAfford?`Buy for 💎 ${d.cost}`:`Need 💎 ${d.cost-gameState.gems} more`)
+              )
+            );
+          })
+        )
+      );
+    }
+
+    // ============================================================
+    // COLLECTION SCREEN
+    // ============================================================
+    function CollectionScreen({gameState,updateState,setScreen}){
+      const [selected,setSelected]=useState(null);
+      const owned=gameState.ownedCards.map(id=>CARDS.find(d=>d.id===id)).filter(Boolean);
+
+      const evolveCard=(d)=>{
+        const cost=d.cost*2;
+        if(gameState.gems<cost||gameState.evolvedCards.includes(d.id))return;
+        updateState(prev=>({...prev,gems:prev.gems-cost,evolvedCards:[...prev.evolvedCards,d.id],cardsEvolved:prev.cardsEvolved+1}));
+      };
+      const buyOutfit=(d)=>{
+        const currentLevel=gameState.cardOutfits[d.id]||0;
+        if(currentLevel>=5)return;
+        const cost=OUTFIT_COSTS[currentLevel];
+        if(gameState.gems<cost)return;
+        updateState(prev=>({...prev,gems:prev.gems-cost,cardOutfits:{...prev.cardOutfits,[d.id]:currentLevel+1}}));
+      };
+      const setActive=(d)=>{updateState(prev=>({...prev,activeCard:d.id}));};
+
+      if(owned.length===0){
+        return React.createElement('div',{style:{padding:"40px 16px 100px",textAlign:"center",maxWidth:500,margin:"0 auto"}},
+          React.createElement('div',{style:{fontSize:64,marginBottom:16}},"💌"),
+          React.createElement('h2',{style:{fontSize:20,fontWeight:600,marginBottom:8}},"No Cards Yet!"),
+          React.createElement('p',{style:{color:"rgba(255,255,255,0.5)",marginBottom:24}},"Visit the shop to start your collection."),
+          React.createElement('button',{onClick:()=>setScreen("store"),style:{padding:"14px 28px",borderRadius:14,fontSize:15,fontWeight:600,background:"linear-gradient(135deg,#FF69B4,#FF4081)",color:"#fff"}},"Go to Shop")
+        );
+      }
+
+      const sel=selected?CARDS.find(d=>d.id===selected):null;
+      const selCat=sel?CARD_CATEGORIES.find(c=>c.id===sel.category):null;
+      const selEvolved=sel?gameState.evolvedCards.includes(sel.id):false;
+      const selOutfit=sel?(gameState.cardOutfits[sel.id]||0):0;
+      const isActive=sel?gameState.activeCard===sel.id:false;
+
+      return React.createElement('div',{style:{padding:"20px 16px 100px",maxWidth:500,margin:"0 auto"}},
+        React.createElement('h2',{style:{fontSize:22,fontWeight:700,marginBottom:4}},"💌 My Collection"),
+        React.createElement('p',{style:{color:"rgba(255,255,255,0.5)",fontSize:13,marginBottom:20}},`${owned.length} / 30 collected`),
+        React.createElement('div',{style:{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,marginBottom:20}},
+          ...owned.map(d=>{
+            const cat=CARD_CATEGORIES.find(c=>c.id===d.category);
+            const ev=gameState.evolvedCards.includes(d.id);
+            const active=gameState.activeCard===d.id;
+            return React.createElement('button',{key:d.id,onClick:()=>setSelected(selected===d.id?null:d.id),style:{
+              padding:14,borderRadius:16,textAlign:"center",
+              background:selected===d.id?"rgba(255,105,180,0.15)":"rgba(255,255,255,0.05)",
+              border:active?"2px solid #FF69B4":selected===d.id?"2px solid rgba(255,105,180,0.4)":"1px solid rgba(255,255,255,0.08)",
+              position:"relative"}},
+              React.createElement('div',{style:{width:44,height:44,borderRadius:12,margin:"0 auto 6px",display:"flex",alignItems:"center",justifyContent:"center",background:cat.bgGrad,fontSize:24,animation:ev?"glow 2s ease-in-out infinite":"none"}},d.emoji),
+              React.createElement('div',{style:{fontSize:11,fontWeight:600,lineHeight:1.2}},(ev?"✦ ":"")+d.name.split(" ").slice(-1)[0]),
+              active&&React.createElement('span',{style:{position:"absolute",top:-4,right:-4,fontSize:14}},"⭐")
+            );
+          })
+        ),
+        sel&&React.createElement('div',{style:{background:"rgba(255,255,255,0.06)",borderRadius:20,padding:20,border:`1px solid ${selCat.color}44`,animation:"slideUp 0.3s ease-out"}},
+          React.createElement('div',{style:{display:"flex",alignItems:"center",gap:14,marginBottom:16}},
+            React.createElement('div',{style:{width:64,height:64,borderRadius:16,display:"flex",alignItems:"center",justifyContent:"center",background:selCat.bgGrad,fontSize:36,animation:selEvolved?"glow 2s ease-in-out infinite":"float 3s ease-in-out infinite"}},sel.emoji),
+            React.createElement('div',null,
+              React.createElement('div',{style:{fontSize:18,fontWeight:700}},(selEvolved?"✦ ":"")+sel.name+(selEvolved?" ★":"")),
+              React.createElement('div',{style:{fontSize:11,fontWeight:600,padding:"2px 8px",borderRadius:6,background:selCat.bgGrad,display:"inline-block",marginTop:4}},selCat.name)
+            )
+          ),
+          React.createElement('div',{style:{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:8,marginBottom:16}},
+            ...[["💖","Charm",sel.charm],["🎤","Voice",sel.voice],["👗","Style",sel.style],["✨","Sparkle",sel.sparkle]].map(([icon,label,val])=>{
+              const evolved=selEvolved?Math.floor(val*1.5):val;
+              const outfitBonus=label==="Style"?selOutfit*5:0;
+              return React.createElement('div',{key:label,style:{textAlign:"center",background:"rgba(255,255,255,0.04)",borderRadius:10,padding:8}},
+                React.createElement('div',{style:{fontSize:16}},icon),
+                React.createElement('div',{style:{fontSize:10,color:"rgba(255,255,255,0.4)"}},label),
+                React.createElement('div',{style:{fontSize:16,fontWeight:700}},evolved+outfitBonus)
+              );
+            })
+          ),
+          React.createElement('div',{style:{background:"rgba(255,255,255,0.04)",borderRadius:12,padding:12,marginBottom:14,textAlign:"center",fontSize:13}},
+            React.createElement('span',{style:{color:"rgba(255,255,255,0.5)"}},"Power: "),
+            React.createElement('span',{style:{fontWeight:600}},sel.powerDesc)
+          ),
+          React.createElement('div',{style:{marginBottom:14}},
+            React.createElement('div',{style:{fontSize:12,color:"rgba(255,255,255,0.5)",marginBottom:6}},`Outfit Level ${selOutfit}/5`),
+            React.createElement('div',{style:{display:"flex",gap:4,marginBottom:8}},
+              ...Array.from({length:5},(_,i)=>React.createElement('div',{key:i,style:{flex:1,height:8,borderRadius:4,background:i<selOutfit?selCat.bgGrad:"rgba(255,255,255,0.08)"}}))
+            ),
+            selOutfit<5&&React.createElement('button',{onClick:()=>buyOutfit(sel),disabled:gameState.gems<OUTFIT_COSTS[selOutfit],style:{
+              width:"100%",padding:"10px 0",borderRadius:10,fontSize:13,fontWeight:600,
+              background:gameState.gems>=OUTFIT_COSTS[selOutfit]?"rgba(255,255,255,0.1)":"rgba(255,255,255,0.03)",
+              color:gameState.gems>=OUTFIT_COSTS[selOutfit]?"#fff":"rgba(255,255,255,0.2)",
+              border:"1px solid rgba(255,255,255,0.08)"}},`Upgrade Outfit 💎 ${OUTFIT_COSTS[selOutfit]}`)
+          ),
+          React.createElement('div',{style:{display:"flex",gap:8}},
+            !selEvolved&&React.createElement('button',{onClick:()=>evolveCard(sel),disabled:gameState.gems<sel.cost*2,style:{
+              flex:1,padding:"12px 0",borderRadius:12,fontSize:13,fontWeight:600,
+              background:gameState.gems>=sel.cost*2?"linear-gradient(135deg,#E040FB,#7B1FA2)":"rgba(255,255,255,0.04)",
+              color:gameState.gems>=sel.cost*2?"#fff":"rgba(255,255,255,0.2)"}},`Glow Up 💎 ${sel.cost*2}`),
+            !isActive&&React.createElement('button',{onClick:()=>setActive(sel),style:{flex:1,padding:"12px 0",borderRadius:12,fontSize:13,fontWeight:600,background:"linear-gradient(135deg,#FF69B4,#FF4081)",color:"#fff"}},"Set Active ⭐"),
+            isActive&&React.createElement('div',{style:{flex:1,padding:"12px 0",borderRadius:12,fontSize:13,fontWeight:600,textAlign:"center",color:"#FF69B4"}},"⭐ Active Card")
+          )
+        )
+      );
+    }
+
+    // ============================================================
+    // TROPHIES SCREEN
+    // ============================================================
+    function TrophiesScreen({gameState}){
+      return React.createElement('div',{style:{padding:"20px 16px 100px",maxWidth:500,margin:"0 auto"}},
+        React.createElement('h2',{style:{fontSize:22,fontWeight:700,marginBottom:4}},"🏆 Trophies"),
+        React.createElement('p',{style:{color:"rgba(255,255,255,0.5)",fontSize:13,marginBottom:20}},`${gameState.trophiesEarned.length} / 20 earned`),
+        React.createElement('div',{style:{display:"grid",gap:10}},
+          ...TROPHIES.map(t=>{
+            const earned=gameState.trophiesEarned.includes(t.id);
+            return React.createElement('div',{key:t.id,style:{
+              display:"flex",alignItems:"center",gap:14,padding:14,borderRadius:16,
+              background:earned?"rgba(255,105,180,0.08)":"rgba(255,255,255,0.03)",
+              border:earned?"1px solid rgba(255,105,180,0.2)":"1px solid rgba(255,255,255,0.05)",
+              opacity:earned?1:0.5}},
+              React.createElement('div',{style:{width:44,height:44,borderRadius:12,display:"flex",alignItems:"center",justifyContent:"center",background:earned?"rgba(255,105,180,0.15)":"rgba(255,255,255,0.04)",fontSize:22}},earned?t.icon:"🔒"),
+              React.createElement('div',null,
+                React.createElement('div',{style:{fontSize:14,fontWeight:600}},t.name),
+                React.createElement('div',{style:{fontSize:12,color:"rgba(255,255,255,0.4)"}},t.desc)
+              ),
+              earned&&React.createElement('div',{style:{marginLeft:"auto",fontSize:18}},"✓")
+            );
+          })
+        )
+      );
+    }
+
+    // ============================================================
+    // MAIN APP
+    // ============================================================
+    function App(){
+      const [gameState,setGameState]=useState(()=>loadGame()||getDefaultState());
+      const [screen,setScreen]=useState(gameState.setupComplete?"home":"setup");
+      const [confetti,setConfetti]=useState(false);
+      const [newTrophies,setNewTrophies]=useState([]);
+      const [playLevel,setPlayLevel]=useState(null);
+
+      useEffect(()=>{saveGame(gameState);},[gameState]);
+      useEffect(()=>{
+        const day=new Date().getDay();
+        if((day===0||day===6)&&!gameState.playedWeekend)setGameState(s=>({...s,playedWeekend:true}));
+      },[]);
+
+      const triggerConfetti=useCallback(()=>{setConfetti(true);setTimeout(()=>setConfetti(false),2500);},[]);
+
+      const checkTrophies=useCallback((newState)=>{
+        const earned=[];
+        TROPHIES.forEach(t=>{
+          if(!newState.trophiesEarned.includes(t.id)&&t.check(newState)){
+            earned.push(t);
+            newState.trophiesEarned=[...newState.trophiesEarned,t.id];
+          }
+        });
+        if(earned.length>0){setNewTrophies(earned);triggerConfetti();}
+        return newState;
+      },[triggerConfetti]);
+
+      const updateState=useCallback((updater)=>{
+        setGameState(prev=>{
+          const next=typeof updater==="function"?updater(prev):{...prev,...updater};
+          return checkTrophies({...next});
+        });
+      },[checkTrophies]);
+
+      return React.createElement('div',{style:{minHeight:"100vh",position:"relative",zIndex:1}},
+        React.createElement(Confetti,{active:confetti}),
+        newTrophies.length>0&&React.createElement(TrophyPopup,{trophies:newTrophies,onClose:()=>setNewTrophies([])}),
+        screen==="setup"&&React.createElement(SetupScreen,{onComplete:(name,age,starter)=>{
+          updateState(prev=>({...prev,name,age:parseInt(age),setupComplete:true,ownedCards:[starter],activeCard:starter,cardsOwned:1}));
+          setScreen("home");triggerConfetti();
+        }}),
+        screen!=="setup"&&React.createElement(React.Fragment,null,
+          React.createElement(TopBar,{gameState}),
+          screen==="home"&&React.createElement(HomeScreen,{gameState,setScreen}),
+          screen==="levels"&&React.createElement(LevelsScreen,{gameState,setScreen,setPlayLevel}),
+          screen==="play"&&React.createElement(PlayScreen,{key:playLevel,gameState,updateState,setScreen,triggerConfetti,playLevel}),
+          screen==="daily"&&React.createElement(DailyScreen,{gameState,updateState,setScreen,triggerConfetti}),
+          screen==="store"&&React.createElement(StoreScreen,{gameState,updateState}),
+          screen==="collection"&&React.createElement(CollectionScreen,{gameState,updateState,setScreen}),
+          screen==="trophies"&&React.createElement(TrophiesScreen,{gameState}),
+          React.createElement(NavBar,{screen,setScreen})
+        )
+      );
+    }
+
+    ReactDOM.render(React.createElement(App),document.getElementById('root'));
+  </script>
+</body>
+</html>
